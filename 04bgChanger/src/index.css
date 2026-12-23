@@ -1,0 +1,8 @@
+/* 1. Resets default browser styles (like extra margins on body) so layouts look the same everywhere */
+@tailwind base;
+
+/* 2. Loads any pre-built Tailwind component classes */
+@tailwind components;
+
+/* 3. Loads all Tailwind utility classes (like w-full, h-screen, duration-200, rounded-full) used in your JSX */
+@tailwind utilities;
