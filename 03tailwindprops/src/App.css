@@ -1,0 +1,52 @@
+/* 1. Centers your entire React app (#root) in the middle of the screen */
+#root {
+  max-width: 1280px;
+  margin: 0 auto;     /* Equal left & right space = horizontally centered */
+  padding: 2rem;
+  text-align: center;
+}
+
+/* 2. Sets logo size and smooths out the hover glow effect (takes 300ms) */
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+
+/* 3. Adds a purple/blue glow when hovering over the Vite logo */
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+
+/* 4. Adds a light-blue glow when hovering over the React logo */
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+/* 5. Animation rule: defines one full 360-degree spin */
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 6. Spins the React logo forever—only if the user hasn't turned off animations in OS settings */
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+/* 7. Adds breathing room inside the starter card */
+.card {
+  padding: 2em;
+}
+
+/* 8. Makes the helper text at the bottom a softer grey */
+.read-the-docs {
+  color: #888;
+}
