@@ -1,16 +1,36 @@
-# React + Vite
+# Render JSX with Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+*Vite · JSX expressions · React elements*
 
-Currently, two official plugins are available:
+This starter renders the same Chai example as the Create React App lesson. Its entry file also contains three small rendering experiments you can try one at a time.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run locally
 
-## React Compiler
+With Node.js and npm installed, run these commands inside `01vitereact`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```sh
+npm install
+npm run dev
+```
 
-## Expanding the Oxlint configuration
+Open the local address printed in the terminal. Use `npm run build` to create a production build and `npm run preview` to serve it locally.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Trace the entry point
+
+[index.html](./index.html) loads [src/main.jsx](./src/main.jsx). The active `render(<App />)` call displays [App.jsx](./src/App.jsx), which places [Chai](./src/chai.jsx) above the heading and paragraph.
+
+## Try a different render argument
+
+Change only the argument passed to `render` in `main.jsx`, save, and watch the page.
+
+| Argument | What appears | What it demonstrates |
+| --- | --- | --- |
+| `<App />` | The Chai component, heading, and paragraph | Composing a page from components |
+| `<MyApp />` | **Custom App \| chai** | Rendering a component defined in the entry file |
+| `anotherElement` | A **Visit google** link | Storing JSX in a variable |
+
+The file also defines `reactElement` with `React.createElement`. Read its arguments in order to identify the tag, attributes, and children. Its last child is itself a link, so rendering this particular example creates nested anchors.
+
+---
+
+[← Your first React component](../01basicreact/README.md) · [One counter, four updates →](../02counter/README.md)

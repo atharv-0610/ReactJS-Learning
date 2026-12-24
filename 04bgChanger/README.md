@@ -1,16 +1,32 @@
-# React + Vite
+# Change the background with a click
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+*React state · Click handlers · Dynamic styles*
 
-Currently, two official plugins are available:
+A full-screen canvas opens in olive. The Red, Green, and Blue buttons near the bottom each change the background while keeping the palette in place.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run locally
 
-## React Compiler
+With Node.js and npm installed, run these commands inside `04bgChanger`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```sh
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+Open the local address printed in the terminal. Use `npm run build` to create a production build and `npm run preview` to serve it locally.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Follow a click
+
+The blue button in [src/App.jsx](./src/App.jsx) passes `() => setColor("blue")` to `onClick`. When you click, React stores the new value and renders the wrapper again. Its `style={{ backgroundColor: color }}` then applies blue to the canvas.
+
+| Part of the interface | What controls it |
+| --- | --- |
+| Initial background | `useState("olive")` |
+| Background after a click | The current `color` state |
+| Button position, spacing, and shape | Tailwind classes on the palette and buttons |
+
+**Try it.** Add an **Olive** button that calls `setColor("olive")`. Click Blue and then Olive to return to the starting color without refreshing.
+
+---
+
+[← Build reusable profile cards](../03tailwindprops/README.md) · [Generate and copy a sample password →](../05passwordGenerator/README.md)

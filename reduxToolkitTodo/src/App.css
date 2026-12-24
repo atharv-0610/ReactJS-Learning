@@ -1,0 +1,61 @@
+/* Styles the main container div (<div id="root">) where React mounts the app */
+#root {
+  /* Stops the app from stretching wider than 1280px on large monitors */
+  max-width: 1280px;
+  /* Adds 0 top/bottom margin and equal left/right auto margin to center it horizontally */
+  margin: 0 auto;
+  /* Adds space inside the container on all four sides */
+  padding: 2rem;
+  /* Centers text and inline elements inside the app */
+  text-align: center;
+}
+
+/* Default styling for the starter Vite/React logo images */
+.logo {
+  /* Sets logo height */
+  height: 6em;
+  /* Adds breathing room around each logo */
+  padding: 1.5em;
+  /* Tells the browser the 'filter' property will animate so it renders smoothly */
+  will-change: filter;
+  /* Smoothly animates the hover glow over 300 milliseconds */
+  transition: filter 300ms;
+}
+
+/* Adds a purple/blue glow when hovering over the Vite logo */
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+
+/* Adds a light-blue glow when hovering over the React logo */
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+/* Defines a spin animation starting at 0 degrees and rotating a full 360 degrees */
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Only runs the spinning animation if the user hasn't disabled motion in their OS settings */
+@media (prefers-reduced-motion: no-preference) {
+  /* Targets the logo inside the second <a> tag (the React logo) and spins it forever */
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+/* Adds padding inside the starter counter card */
+.card {
+  padding: 2em;
+}
+
+/* Colors the starter helper text at the bottom a softer grey */
+.read-the-docs {
+  color: #888;
+}

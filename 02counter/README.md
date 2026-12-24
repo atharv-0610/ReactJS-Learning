@@ -1,16 +1,34 @@
-# React + Vite
+# One counter, four updates
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+*React state · Functional updaters · Event handlers*
 
-Currently, two official plugins are available:
+The counter starts at **15**. Click **Add value** once and it jumps to **19**. That four-point jump is the lesson. Each queued updater receives the result of the one before it.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run locally
 
-## React Compiler
+With Node.js and npm installed, run these commands inside `02counter`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```sh
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+Open the local address printed in the terminal. Use `npm run build` to create a production build and `npm run preview` to serve it locally.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Predict the next value
+
+| Action | Calculation | Displayed value |
+| --- | --- | --- |
+| Open the app | Initial state | 15 |
+| Click **Add value** once | Four successive increments | 19 |
+| Click **remove value** once | One subtraction | 18 |
+
+[src/App.jsx](./src/App.jsx) owns the counter. Its heading, two button labels, and footer all read the same state value, so one click updates all four places.
+
+## Try the batching experiment
+
+In `addValue`, temporarily replace all four updater calls with `setCounter(counter + 1)`. From a fresh start, one click now produces **16**. Each call reads the same value from that render and asks React to store `16`. Restore the callbacks and each increment uses the pending value again.
+
+---
+
+[← Render JSX with Vite](../01vitereact/README.md) · [Build reusable profile cards →](../03tailwindprops/README.md)
